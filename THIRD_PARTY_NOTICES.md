@@ -2,7 +2,7 @@
 
 ROS2 For Unity is licensed under the Apache License 2.0 (`LICENSE.AL2`); its own notice is in `NOTICE`.
 The release packages published on GitHub also contain software by other authors, listed here with their
-licences. This file covers the packages of releases 1.3.0, 1.2.0 and 1.1.0 and the packages built by
+licences. This file covers the packages of releases 1.3.0, 1.2.0, 1.1.0 and 1.0.0 and the packages built by
 `create_unity_package.sh` / `create_unity_package.ps1`.
 
 ## 1. What each release package contains
@@ -11,16 +11,61 @@ licences. This file covers the packages of releases 1.3.0, 1.2.0 and 1.1.0 and t
 |---|---|---|
 | 1.3.0 | `Ros2ForUnity_humble_standalone_ubuntu22.zip` | ros2cs, ROS 2 Humble runtime (§2.2), interface packages (§2.3), tf2 (§2.4), Fast DDS, Fast CDR, Cyclone DDS, iceoryx, libyaml |
 | 1.3.0 | `Ros2ForUnity_humble_standalone_windows11.zip` | ros2cs, ROS 2 Humble runtime, interface packages, tf2, Fast DDS, Fast CDR, Cyclone DDS (with the security plugins and the IDL library), libyaml, spdlog, TinyXML-2, OpenSSL, Microsoft Visual C++ runtime |
-| 1.3.0 | `Ros2ForUnity_galactic_standalone_ubuntu2004.zip` | ros2cs, ROS 2 Galactic runtime, interface packages, tf2, Fast DDS, Fast CDR, Cyclone DDS, iceoryx, libyaml, and `libdl-2.31.so` from the GNU C Library (§2.14) |
+| 1.3.0 | `Ros2ForUnity_galactic_standalone_ubuntu2004.zip` | ros2cs, ROS 2 Galactic runtime, interface packages, tf2, Fast DDS, Fast CDR, Cyclone DDS, iceoryx, libyaml |
 | 1.3.0 | `Ros2ForUnity_humble_overlay_ubuntu22.zip`, `Ros2ForUnity_humble_overlay_windows11.zip`, `Ros2ForUnity_galactic_overlay_ubuntu2004.zip` | ros2cs, interface packages, tf2 |
-| 1.2.0 | all six packages (`foxy`, `galactic`, `humble`; Ubuntu and Windows) | ros2cs, interface packages, tf2; the Foxy packages also rcpputils. No 1.2.0 package bundles the ROS 2 runtime or a DDS implementation |
-| 1.1.0 | `Ros2ForUnity_WindowsFoxy.unitypackage`, `Ros2ForUnity_WindowsGalactic.unitypackage` | ros2cs, ROS 2 Foxy / Galactic runtime, interface packages, tf2, Fast DDS, Fast CDR, Cyclone DDS, libyaml, spdlog, TinyXML-2, OpenSSL, Microsoft Visual C++ runtime |
+| 1.2.0 | all six packages (`foxy`, `galactic`, `humble`; Ubuntu and Windows) | ros2cs, interface packages, tf2; the Foxy packages also rcpputils, modified. No 1.2.0 package bundles the ROS 2 runtime or a DDS implementation |
+| 1.1.0 | `Ros2ForUnity_WindowsFoxy.unitypackage`, `Ros2ForUnity_WindowsGalactic.unitypackage` | ros2cs, ROS 2 Foxy / Galactic runtime (rcpputils in the Foxy package is modified), interface packages, tf2, Fast DDS, Fast CDR, Cyclone DDS, libyaml, spdlog, TinyXML-2, OpenSSL, Microsoft Visual C++ runtime |
 | 1.1.0 | `Ros2ForUnity_UbuntuFoxy.unitypackage`, `Ros2ForUnity_UbuntuGalactic.unitypackage` | ros2cs, interface packages, tf2 |
+| 1.0.0 | `Ros2ForUnity_UbuntuFoxy.unitypackage` | ros2cs, ROS 2 Foxy runtime, interface packages, tf2, Fast DDS, Fast CDR, Cyclone DDS, libyaml |
+| 1.0.0 | `Ros2ForUnity_UbuntuGalactic.unitypackage` | ros2cs, ROS 2 Galactic runtime, interface packages, tf2, Fast DDS, Fast CDR, Cyclone DDS, iceoryx, libyaml |
+| 1.0.0 | `Ros2ForUnity_WindowsFoxy.unitypackage`, `Ros2ForUnity_WindowsGalactic.unitypackage` | ros2cs, ROS 2 Foxy / Galactic runtime (rcpputils in the Foxy package is modified), interface packages, tf2, Fast DDS, Fast CDR, Cyclone DDS, libyaml, spdlog, TinyXML-2, OpenSSL, Microsoft Visual C++ runtime |
 
 Not included in any package, and provided by the operating system or a ROS 2 installation where they are
 needed: the C and C++ runtime libraries, libacl, OpenSSL (Linux), TinyXML-2 (Linux), spdlog (Linux),
 rclcpp, rclcpp_action, class_loader, console_bridge, libstatistics_collector and Orocos KDL. The packages
-link to them dynamically.
+link to them dynamically. The 1.0.0 packages also link to Python 3.8 and, in the Foxy packages, to RTI Connext
+DDS (see below); neither is included.
+
+### Release 1.0.0
+
+The four packages of release 1.0.0 (August 2021) each bundle the ROS 2 runtime and the DDS implementations.
+The versions were read from the files in the packages; spdlog and TinyXML-2 are those of the ROS 2 Windows
+binary releases.
+
+| Component | `UbuntuFoxy` | `UbuntuGalactic` | `WindowsFoxy` | `WindowsGalactic` |
+|---|---|---|---|---|
+| Fast DDS | 2.0.2 | 2.3.1 | 2.0.2 | 2.3.1 |
+| Fast CDR | 1.0.13 | 1.0.20 | 1.0.13 | 1.0.20 |
+| Cyclone DDS | 0.7.0 | 0.8.0 | 0.7.0 | 0.8.0 |
+| iceoryx | not included | 1.0.0 | not included | not included |
+| libyaml | commit 10c907871f1c | 0.2.5 | commit 10c907871f1c | 0.2.5 |
+| spdlog | not included | not included | 1.5.0 | 1.8.2 |
+| TinyXML-2 | not included | not included | 6.0.0 | 6.0.0 |
+| OpenSSL | not included | not included | 1.1.1k | 1.1.1k |
+| Microsoft Visual C++ runtime | not included | not included | 14.29.30133, 14.25.28508 | 14.29.30133, 14.25.28508 |
+| rcpputils | unmodified | unmodified | modified by Robotec.ai | unmodified |
+
+- ros2cs: `master` of August 2021.
+- ROS 2 runtime, Ubuntu Foxy: rcl and rcl_yaml_param_parser 1.1.11, rcutils 1.1.3, rmw 1.0.3,
+  rmw_implementation 1.0.2, rmw_dds_common 1.0.3, rmw_fastrtps_cpp/shared_cpp 1.2.5, rmw_cyclonedds_cpp 0.7.6,
+  rosidl_runtime_c 1.2.1, rosidl_typesupport_c 1.0.2, rcl_logging_spdlog 1.1.0, libyaml_vendor 1.0.4.
+- ROS 2 runtime, Ubuntu Galactic: rcl and rcl_yaml_param_parser 3.1.2, rcutils 4.0.2, rmw 3.3.1,
+  rmw_implementation 2.4.1, rmw_dds_common 1.2.1, rmw_fastrtps_cpp/shared_cpp 5.0.0, rmw_cyclonedds_cpp
+  0.22.3, rosidl_runtime_c 2.2.1, rosidl_typesupport_c/cpp 1.2.1, rcl_logging_interface/spdlog 2.1.2,
+  libyaml_vendor 1.2.0.
+- ROS 2 runtime, Windows: the ROS 2 Foxy and Galactic Windows binary releases, which do not record package
+  versions. The ROS 2, DDS, libyaml, TinyXML-2 and OpenSSL files of the Foxy package are identical to those
+  of the 1.1.0 Windows Foxy package.
+- Interface packages: those of the later releases except example_interfaces, with C# assemblies for all of
+  them except composition_interfaces and std_srvs. The packages also contain the Python extension libraries
+  of the interface packages (`*__python`), which link to Python 3.8.
+- The Foxy packages contain type support libraries for RTI Connext DDS, generated by
+  rosidl_typesupport_connext (https://github.com/ros2/rosidl_typesupport_connext, Apache-2.0, Copyright
+  Open Source Robotics Foundation, Inc.): `*__rosidl_typesupport_connext_c` and `_cpp` for the interface
+  packages on Ubuntu, `rmw_dds_common__rosidl_typesupport_connext_cpp.dll` on Windows. RTI Connext DDS
+  itself is not included.
+- The two Ubuntu packages were first published with `libdl-2.31.so` from the GNU C Library (see "GNU C
+  Library" below). The packages now attached to the release do not contain it and are otherwise unchanged.
 
 ## 2. Components
 
@@ -28,7 +73,8 @@ link to them dynamically.
 
 - Shipped as: `ros2cs_core.dll`, `ros2cs_common.dll`, the native ros2cs libraries and the C# message
   assemblies (`*_assembly.dll`) and native message libraries generated by ros2cs. Version: ros2cs 1.3.0
-  (release 1.3.0), 1.2.0 (release 1.2.0), `master` of February 2022 (release 1.1.0).
+  (release 1.3.0), 1.2.0 (release 1.2.0), `master` of February 2022 (release 1.1.0), `master` of August 2021
+  (release 1.0.0).
 - Licence: Apache-2.0 (§3.1). Upstream: https://github.com/RobotecAI/ros2cs
 - Copyright 2019-2021 Robotec.ai; Copyright 2016-2018 Esteve Fernandez (as ros2_dotnet).
 - ros2cs carries the NOTICE files reproduced in §3.2.
@@ -42,7 +88,7 @@ link to them dynamically.
   0.22.6, rosidl_runtime_c 2.2.3, rosidl_typesupport_c/cpp 1.2.1, rcl_logging_interface/spdlog 2.1.5,
   libyaml_vendor 1.2.0 (libyaml itself is §2.10). Humble (1.3.0): the Humble binary release of
   March 2023. Foxy and Galactic for Windows (1.1.0): the binary releases of February 2022. The Humble and Windows binaries do not record
-  package versions.
+  package versions. The versions in release 1.0.0 are listed under "Release 1.0.0" above.
 
 | Packages | Upstream | Copyright |
 |---|---|---|
@@ -69,6 +115,34 @@ Code from other sources inside these packages:
 - rcpputils: `filesystem_helper`, `split` and `get_env` are BSD-3-Clause, Copyright (c) 2019, 2020
   Open Source Robotics Foundation, Inc. (§3.3). The Humble version also includes tl::expected by
   Sy Brand, CC0-1.0 (no notice required).
+- rcpputils, modified by Robotec.ai: `rcpputils.dll` in the Windows Foxy packages of 1.0.0 and 1.1.0, and
+  `rcpputils.dll` and `librcpputils.so` in the Foxy packages of 1.2.0, are not the files of the ROS 2
+  binary release. They are the builds of Foxy rcpputils kept in ros2cs under `resources/foxy/`, in which
+  `src/find_library.cpp` is changed as recorded in `resources/foxy/rcpputils.diff` of ros2cs
+  (https://github.com/RobotecAI/ros2cs/blob/1.3.0/resources/foxy/rcpputils.diff): `find_library_path`
+  prints the library file name and each path it tries, and returns the bare file name instead of an empty
+  string when the library is not on the search path (the Linux build prefixes the two messages with
+  `>>>>>>> `). The other packages that contain rcpputils have the file of the ROS 2 release. The change:
+
+```diff
+--- a/src/find_library.cpp
++++ b/src/find_library.cpp
+@@ -61,13 +61,15 @@ std::string find_library_path(const std::string & library_name)
+   std::string filename = kSolibPrefix;
+   filename += library_name + kSolibExtension;
+ 
++  printf("Looking for library by filename %s in env %s\n", filename.c_str(), search_path.c_str());
+   for (const auto & search_path : search_paths) {
+     std::string path = search_path + "/" + filename;
++    printf("Trying path %s\n", path.c_str());
+     if (rcutils_is_file(path.c_str())) {
+       return path;
+     }
+   }
+-  return "";
++  return filename;
+ }
+```
 
 ### 2.3 ROS 2 interface packages
 
@@ -100,7 +174,8 @@ Code from other sources inside these packages:
 ### 2.5 eProsima Fast DDS (Fast RTPS)
 
 - Shipped as: `libfastrtps.so*` / `fastrtps-<version>.dll`. Versions: 2.6.4 (Humble, 1.3.0), 2.3.6
-  (Galactic Linux, 1.3.0), 2.3.1 (Galactic Windows, 1.1.0), 2.0.2 (Foxy Windows, 1.1.0).
+  (Galactic Linux, 1.3.0), 2.3.1 (Galactic Windows, 1.1.0; Galactic, 1.0.0), 2.0.2 (Foxy Windows, 1.1.0;
+  Foxy, 1.0.0).
 - Licence: Apache-2.0 (§3.1). Upstream: https://github.com/eProsima/Fast-DDS
 - Copyright Proyectos y Sistemas de Mantenimiento SL (eProsima).
 - Compiled into the library:
@@ -170,7 +245,7 @@ Code from other sources inside these packages:
 ### 2.12 OpenSSL (Windows standalone packages)
 
 - Shipped as: `libcrypto-1_1-x64.dll`, `libssl-1_1-x64.dll`. Versions: 1.1.1q (Humble), 1.1.1k (Foxy and
-  Galactic, 1.1.0).
+  Galactic, 1.1.0 and 1.0.0).
 - Licence: the OpenSSL License and the original SSLeay License (§3.10). Upstream: https://www.openssl.org
 - Copyright (c) 1998-2019 The OpenSSL Project; Copyright (C) 1995-1998 Eric Young (eay@cryptsoft.com).
   This product includes software developed by the OpenSSL Project for use in the OpenSSL Toolkit
@@ -180,19 +255,26 @@ Code from other sources inside these packages:
 ### 2.13 Microsoft Visual C++ runtime (Windows standalone packages)
 
 - Shipped as: `msvcp140.dll`, `vcruntime140.dll`, `vcruntime140_1.dll`. Versions: 14.34.31938 and
-  14.25.28508 (Humble), 14.29.30037, 14.29.30135 and 14.25.28508 (1.1.0).
+  14.25.28508 (Humble), 14.29.30037, 14.29.30135 and 14.25.28508 (1.1.0), 14.29.30133 and 14.25.28508
+  (1.0.0).
 - Copyright (c) Microsoft Corporation. Redistributed under the Microsoft Visual Studio redistribution
   terms: https://learn.microsoft.com/visualstudio/releases/2022/redistribution and
   https://learn.microsoft.com/visualstudio/releases/2019/redistribution (Visual C++ Redistributable).
 
-### 2.14 GNU C Library: `libdl-2.31.so` (1.3.0 Galactic standalone package only)
+### 2.14 GNU C Library: `libdl-2.31.so` (removed from the packages)
 
-- The Galactic standalone package for Ubuntu 20.04 contains `libdl-2.31.so` from the GNU C Library 2.31
-  as packaged by Ubuntu 20.04 (libc6). It is part of every Ubuntu 20.04 system and is not needed in the
-  package.
+- No package now attached to a release contains this file. Three packages were first published with
+  `libdl-2.31.so` from the GNU C Library 2.31 as packaged by Ubuntu 20.04 (libc6): the 1.3.0 Galactic
+  standalone package for Ubuntu 20.04 and the two Ubuntu packages of 1.0.0. The file is part of every
+  Ubuntu 20.04 system and was not needed. It has been removed from the packages now attached to the
+  releases, which are otherwise unchanged.
 - Licence: GNU Lesser General Public License 2.1 or later (§3.12). Copyright (C) 1991-2020 Free Software
-  Foundation, Inc. Source code: https://sourceware.org/glibc/ (release 2.31) and the Ubuntu source
-  package https://launchpad.net/ubuntu/+source/glibc (focal).
+  Foundation, Inc.
+- Release 1.3.0: the file came from the Ubuntu package libc6 2.31-0ubuntu9.9 for amd64; the build of the
+  package set its run path to `$ORIGIN:.` with patchelf and left the code unchanged. Source package:
+  https://launchpad.net/ubuntu/+source/glibc/2.31-0ubuntu9.9
+- Release 1.0.0: the unmodified file of the Ubuntu package libc6 2.31-0ubuntu9.2 for amd64. Source package:
+  https://launchpad.net/ubuntu/+source/glibc/2.31-0ubuntu9.2
 
 ## 3. Licence texts and notices
 
